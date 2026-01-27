@@ -6,13 +6,10 @@
     <title>Snøhetta Hero Recreation</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
-        
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
-        
-        /* Custom utility to hide scrollbar but allow functionality if needed */
+        /* Custom utilities to hide scrollbar if needed */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -25,109 +22,115 @@
 <body class="bg-white text-black antialiased overflow-x-hidden">
 
     <!-- Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white px-6 md:px-12 py-8 flex justify-between items-center">
+    <header class="w-full px-6 py-6 md:px-10 md:py-8 flex justify-between items-center bg-white relative z-50">
         <!-- Logo -->
-        <div class="w-1/3">
-            <a href="#" class="text-xl md:text-2xl font-normal tracking-tight">Snøhetta</a>
+        <div class="text-xl md:text-2xl tracking-tight text-black font-normal">
+            Snøhetta
         </div>
-
-        <!-- Menu Text -->
-        <div class="w-1/3 text-center">
-            <button class="text-xl md:text-2xl font-normal">Menu</button>
+        
+        <!-- Centered Menu -->
+        <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl md:text-2xl tracking-tight text-black font-normal hidden md:block">
+            Menu
         </div>
-
-        <!-- Mountain Icon -->
-        <div class="w-1/3 flex justify-end">
-            <a href="#">
-                <svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-6 md:w-10 md:h-8">
-                    <path d="M2 20L10 6L16 16L22 6L30 20" stroke="black" stroke-width="1.5" stroke-linejoin="round"/>
-                </svg>
-            </a>
+        
+        <!-- Right Icon -->
+        <div class="cursor-pointer">
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-black">
+                <!-- Abstract mountain/M shape -->
+                <path d="M6 18 L12 8 L18 18 L24 6 L30 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="pt-32 md:pt-40">
-        
-        <!-- Hero Text -->
-        <section class="px-6 md:px-12 mb-16 md:mb-24">
-            <h1 class="text-4xl md:text-6xl lg:text-[5.5rem] leading-[1.1] font-normal tracking-tight max-w-[90rem]">
-                Snøhetta is a global transdisciplinary practice, working on projects of all scales.
-            </h1>
-        </section>
+    <!-- Mobile Menu Label -->
+    <div class="md:hidden absolute top-8 left-1/2 transform -translate-x-1/2 text-xl tracking-tight font-normal">
+        Menu
+    </div>
 
-        <!-- Image Slider / Carousel -->
-        <!-- Using absolute positioning trick to center the overflow strip -->
-        <section class="relative w-full mb-32 md:mb-48">
-            <div class="relative w-full h-[400px] md:h-[600px] overflow-hidden">
-                <!-- Inner Track centered absolutely -->
-                <div class="absolute left-1/2 top-0 flex items-start -translate-x-1/2 h-full">
-                    
-                    <!-- Left Image 2 (Cut off) -->
-                    <div class="flex-shrink-0 w-[15vw] md:w-[200px] h-full">
-                        <img src="https://placehold.co/300x600/222/555?text=Interior" alt="Interior" class="w-full h-full object-cover grayscale-[0.2]">
-                    </div>
+    <!-- Hero Headline -->
+    <section class="px-6 md:px-10 mt-16 mb-20 md:mt-24 md:mb-28">
+        <h1 class="text-[2.5rem] md:text-[3.5rem] lg:text-[4.25rem] leading-[1.1] font-normal tracking-tight max-w-[90%] md:max-w-5xl text-black">
+            Snøhetta is a global transdisciplinary practice, working on projects of all scales.
+        </h1>
+    </section>
 
-                    <!-- Left Image 1 -->
-                    <div class="flex-shrink-0 w-[30vw] md:w-[450px] h-full">
-                        <img src="https://placehold.co/500x600/2f3f2f/ccc?text=Landscape+Aerial" alt="Green Building" class="w-full h-full object-cover">
-                    </div>
+    <!-- Image Slider Section -->
+    <section class="w-full mb-32 relative">
+        <!-- Flex container centered to show main image in middle -->
+        <div class="flex items-center justify-center w-[150%] -ml-[25%] md:w-full md:ml-0 gap-0">
+            
+            <!-- Far Left Image (Partial) -->
+            <div class="w-[15%] h-[200px] md:h-[300px] flex-shrink-0 relative overflow-hidden">
+                <img src="https://placehold.co/400x600/1a202c/1a202c" class="w-full h-full object-cover opacity-90" alt="Building Night">
+            </div>
 
-                    <!-- Center Main Image -->
-                    <div class="flex-shrink-0 w-[85vw] md:w-[900px] h-full relative group">
-                        <img src="https://placehold.co/1200x800/1a1a2e/fff?text=Theodore+Roosevelt+Library+Night+View" alt="Theodore Roosevelt Presidential Library" class="w-full h-full object-cover">
-                        
-                        <!-- Caption (Positioned below image in flow) -->
-                        <div class="absolute top-full left-0 mt-4 w-full">
-                            <h3 class="text-lg md:text-xl font-normal text-black">The Theodore Roosevelt Presidential Library</h3>
-                            <p class="text-gray-500 text-sm md:text-base mt-1 font-light">A journey through conservation</p>
-                        </div>
-                    </div>
+            <!-- Left Image (Visible) -->
+            <div class="w-[20%] h-[250px] md:h-[400px] flex-shrink-0 relative overflow-hidden">
+                <img src="https://placehold.co/600x800/15803d/15803d" class="w-full h-full object-cover" alt="Landscape">
+            </div>
 
-                    <!-- Right Image 1 -->
-                    <div class="flex-shrink-0 w-[30vw] md:w-[450px] h-full">
-                        <img src="https://placehold.co/500x600/e5e5e5/333?text=Theatre+Exterior" alt="Theatre des Amandiers" class="w-full h-full object-cover">
-                    </div>
-
-                    <!-- Right Image 2 (Cut off) -->
-                    <div class="flex-shrink-0 w-[15vw] md:w-[200px] h-full">
-                        <img src="https://placehold.co/300x600/87ceeb/fff?text=Sky" alt="Sky" class="w-full h-full object-cover">
-                    </div>
-
+            <!-- Center Main Image -->
+            <div class="w-[45%] md:w-[45%] flex-shrink-0 relative z-10 flex flex-col">
+                <!-- Image Wrapper -->
+                <div class="w-full h-[350px] md:h-[600px]">
+                    <img src="https://placehold.co/1200x800/2d3748/2d3748" class="w-full h-full object-cover" alt="The Theodore Roosevelt Presidential Library">
+                </div>
+                
+                <!-- Caption positioned absolutely to maintain vertical alignment of images -->
+                <div class="absolute top-full left-0 mt-5 w-full">
+                    <h3 class="text-lg md:text-xl text-black font-normal">The Theodore Roosevelt Presidential Library</h3>
+                    <p class="text-gray-400 font-light text-base md:text-lg mt-1">A journey through conservation</p>
                 </div>
             </div>
-            <!-- Spacer for the caption which is absolutely positioned relative to the image but needs space in the document flow -->
-            <div class="h-24 w-full"></div>
-        </section>
 
-        <!-- Bottom Section: Disciplines & Architecture -->
-        <section class="px-6 md:px-12 pb-12">
-            <div class="flex flex-col md:flex-row justify-between items-end md:items-center relative">
-                
-                <!-- Disciplines Button (Left) -->
-                <div class="flex items-center gap-3 mb-8 md:mb-0 self-start md:self-auto">
-                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4 8H20" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M4 16H20" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
-                            <circle cx="8" cy="8" r="2" fill="black"/>
-                            <circle cx="16" cy="16" r="2" fill="black"/>
+            <!-- Right Image (Visible) -->
+            <div class="w-[20%] h-[250px] md:h-[400px] flex-shrink-0 relative overflow-hidden">
+                <img src="https://placehold.co/600x800/e5e7eb/e5e7eb" class="w-full h-full object-cover" alt="Theatre">
+            </div>
+
+            <!-- Far Right Image (Partial) -->
+            <div class="w-[15%] h-[200px] md:h-[300px] flex-shrink-0 relative overflow-hidden">
+                <img src="https://placehold.co/400x600/60a5fa/60a5fa" class="w-full h-full object-cover opacity-90" alt="Sky">
+            </div>
+
+        </div>
+        
+        <!-- Spacer to prevent content overlap due to absolute caption -->
+        <div class="h-24 md:h-32"></div>
+    </section>
+
+    <!-- Bottom Content Section -->
+    <section class="px-6 md:px-10 pb-24">
+        <div class="flex flex-col md:flex-row gap-10 md:gap-0">
+            
+            <!-- Left Column: Disciplines Filter -->
+            <div class="w-full md:w-1/4 pt-2">
+                <div class="inline-flex items-center gap-3 bg-gray-100 rounded-full pl-1.5 pr-5 py-1.5 cursor-pointer hover:bg-gray-200 transition-colors">
+                    <!-- Icon Circle -->
+                    <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="4" y1="6" x2="20" y2="6" stroke="black" stroke-linecap="round"/>
+                            <line x1="4" y1="12" x2="20" y2="12" stroke="black" stroke-linecap="round"/>
+                            <line x1="4" y1="18" x2="20" y2="18" stroke="black" stroke-linecap="round"/>
+                            <circle cx="8" cy="6" r="2" fill="black" stroke="none"/>
+                            <circle cx="16" cy="12" r="2" fill="black" stroke="none"/>
+                            <circle cx="8" cy="18" r="2" fill="black" stroke="none"/>
                         </svg>
                     </div>
-                    <span class="text-lg text-gray-500 font-light">Disciplines</span>
-                </div>
-
-                <!-- Architecture Heading (Right) -->
-                <div class="w-full md:w-auto text-left md:text-right mt-8 md:mt-0">
-                    <h2 class="text-5xl md:text-7xl font-normal tracking-tight mb-6">Architecture</h2>
+                    <span class="text-gray-500 text-lg font-light tracking-wide">Disciplines</span>
                 </div>
             </div>
-            
-            <!-- Horizontal Line -->
-            <div class="w-full h-px bg-gray-200 mt-4"></div>
-        </section>
 
-    </main>
+            <!-- Right Column: Architecture Title -->
+            <div class="w-full md:w-3/4">
+                <h2 class="text-[3.5rem] md:text-[5.5rem] font-light text-black leading-none mb-10 md:mb-14 tracking-tight">
+                    Architecture
+                </h2>
+                <hr class="border-t border-gray-300 w-full">
+            </div>
+
+        </div>
+    </section>
 
 </body>
 </html>
