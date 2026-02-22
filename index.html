@@ -3,134 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snøhetta Hero Recreation</title>
+    <title>Snøhetta - Global Transdisciplinary Practice</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        /* Custom font settings to match the clean geometric sans-serif */
         body {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-        /* Custom utilities to hide scrollbar if needed */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #ffffff;
+            color: #111111;
         }
     </style>
 </head>
-<body class="bg-white text-black antialiased overflow-x-hidden">
+<body class="overflow-x-hidden">
 
-    <!-- Header -->
-    <header class="w-full px-6 py-6 md:px-10 md:py-8 flex justify-between items-center bg-white relative z-50">
-        <!-- Logo -->
-        <div class="text-xl md:text-2xl tracking-tight text-black font-normal">
-            Snøhetta
-        </div>
-        
-        <!-- Centered Menu -->
-        <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl md:text-2xl tracking-tight text-black font-normal hidden md:block">
-            Menu
-        </div>
-        
-        <!-- Right Icon -->
-        <div class="cursor-pointer">
-            <svg width="36" height="24" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-black">
-                <!-- Abstract mountain/M shape -->
-                <path d="M6 18 L12 8 L18 18 L24 6 L30 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Navigation -->
+    <header class="grid grid-cols-3 items-center px-6 md:px-10 pt-8 pb-4 animate-fade-in delay-0 w-full max-w-[1600px] mx-auto">
+        <div class="text-[1.05rem] tracking-tight font-normal justify-self-start">Snøhetta</div>
+        <div class="text-[1.05rem] tracking-tight font-normal cursor-pointer hover:opacity-70 transition-opacity duration-200 justify-self-center">Menu</div>
+        <div class="cursor-pointer hover:opacity-70 transition-opacity duration-200 justify-self-end">
+            <!-- Stylized mountain/M logo icon -->
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M1 13L6.5 2L11 9L15.5 4L21 13"/>
             </svg>
         </div>
     </header>
 
-    <!-- Mobile Menu Label -->
-    <div class="md:hidden absolute top-8 left-1/2 transform -translate-x-1/2 text-xl tracking-tight font-normal">
-        Menu
-    </div>
+    <main class="w-full">
+        <!-- Headline Section -->
+        <section class="px-6 md:px-10 mt-20 md:mt-32 mb-16 md:mb-24 max-w-[1600px] mx-auto">
+            <h1 class="text-[2.75rem] sm:text-[4rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.05] tracking-tight text-[#111] animate-fade-in-up delay-100 font-light">
+                Snøhetta is a global transdisciplinary<br class="hidden lg:block"> practice, working on projects of all scales.
+            </h1>
+        </section>
 
-    <!-- Hero Headline -->
-    <section class="px-6 md:px-10 mt-16 mb-20 md:mt-24 md:mb-28">
-        <h1 class="text-[2.5rem] md:text-[3.5rem] lg:text-[4.25rem] leading-[1.1] font-normal tracking-tight max-w-[90%] md:max-w-5xl text-black">
-            Snøhetta is a global transdisciplinary practice, working on projects of all scales.
-        </h1>
-    </section>
-
-    <!-- Image Slider Section -->
-    <section class="w-full mb-32 relative">
-        <!-- Flex container centered to show main image in middle -->
-        <div class="flex items-center justify-center w-[150%] -ml-[25%] md:w-full md:ml-0 gap-0">
-            
-            <!-- Far Left Image (Partial) -->
-            <div class="w-[15%] h-[200px] md:h-[300px] flex-shrink-0 relative overflow-hidden">
-                <img src="https://placehold.co/400x600/1a202c/1a202c" class="w-full h-full object-cover opacity-90" alt="Building Night">
-            </div>
-
-            <!-- Left Image (Visible) -->
-            <div class="w-[20%] h-[250px] md:h-[400px] flex-shrink-0 relative overflow-hidden">
-                <img src="https://placehold.co/600x800/15803d/15803d" class="w-full h-full object-cover" alt="Landscape">
-            </div>
-
-            <!-- Center Main Image -->
-            <div class="w-[45%] md:w-[45%] flex-shrink-0 relative z-10 flex flex-col">
-                <!-- Image Wrapper -->
-                <div class="w-full h-[350px] md:h-[600px]">
-                    <img src="https://placehold.co/1200x800/2d3748/2d3748" class="w-full h-full object-cover" alt="The Theodore Roosevelt Presidential Library">
+        <!-- Image Gallery Strip -->
+        <section class="w-full overflow-hidden animate-fade-in-up delay-200 mb-24 md:mb-40">
+            <div class="flex gap-1 md:gap-2 justify-center items-start w-max mx-auto px-2">
+                
+                <!-- Image 1 (Far Left) -->
+                <div class="w-[30vw] md:w-[12vw] h-[200px] md:h-[320px] shrink-0">
+                    <img src="https://placehold.co/400x800/e2e8f0/64748b" class="w-full h-full object-cover" alt="Architecture detail">
                 </div>
                 
-                <!-- Caption positioned absolutely to maintain vertical alignment of images -->
-                <div class="absolute top-full left-0 mt-5 w-full">
-                    <h3 class="text-lg md:text-xl text-black font-normal">The Theodore Roosevelt Presidential Library</h3>
-                    <p class="text-gray-400 font-light text-base md:text-lg mt-1">A journey through conservation</p>
+                <!-- Image 2 (Mid Left) -->
+                <div class="w-[50vw] md:w-[24vw] h-[260px] md:h-[400px] shrink-0 mt-[60px] md:mt-[160px]">
+                    <img src="https://placehold.co/600x800/cbd5e1/475569" class="w-full h-full object-cover" alt="Glass building facade">
                 </div>
-            </div>
-
-            <!-- Right Image (Visible) -->
-            <div class="w-[20%] h-[250px] md:h-[400px] flex-shrink-0 relative overflow-hidden">
-                <img src="https://placehold.co/600x800/e5e7eb/e5e7eb" class="w-full h-full object-cover" alt="Theatre">
-            </div>
-
-            <!-- Far Right Image (Partial) -->
-            <div class="w-[15%] h-[200px] md:h-[300px] flex-shrink-0 relative overflow-hidden">
-                <img src="https://placehold.co/400x600/60a5fa/60a5fa" class="w-full h-full object-cover opacity-90" alt="Sky">
-            </div>
-
-        </div>
-        
-        <!-- Spacer to prevent content overlap due to absolute caption -->
-        <div class="h-24 md:h-32"></div>
-    </section>
-
-    <!-- Bottom Content Section -->
-    <section class="px-6 md:px-10 pb-24">
-        <div class="flex flex-col md:flex-row gap-10 md:gap-0">
-            
-            <!-- Left Column: Disciplines Filter -->
-            <div class="w-full md:w-1/4 pt-2">
-                <div class="inline-flex items-center gap-3 bg-gray-100 rounded-full pl-1.5 pr-5 py-1.5 cursor-pointer hover:bg-gray-200 transition-colors">
-                    <!-- Icon Circle -->
-                    <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="4" y1="6" x2="20" y2="6" stroke="black" stroke-linecap="round"/>
-                            <line x1="4" y1="12" x2="20" y2="12" stroke="black" stroke-linecap="round"/>
-                            <line x1="4" y1="18" x2="20" y2="18" stroke="black" stroke-linecap="round"/>
-                            <circle cx="8" cy="6" r="2" fill="black" stroke="none"/>
-                            <circle cx="16" cy="12" r="2" fill="black" stroke="none"/>
-                            <circle cx="8" cy="18" r="2" fill="black" stroke="none"/>
-                        </svg>
+                
+                <!-- Image 3 (Center Main) -->
+                <div class="w-[80vw] md:w-[40vw] shrink-0 flex flex-col">
+                    <div class="h-[340px] md:h-[560px] w-full">
+                        <img src="https://placehold.co/1000x800/94a3b8/334155" class="w-full h-full object-cover" alt="Hangzhou Qiantang Bay Art Museum rendering">
                     </div>
-                    <span class="text-gray-500 text-lg font-light tracking-wide">Disciplines</span>
+                    <!-- Caption -->
+                    <div class="mt-4 w-full px-1">
+                        <h3 class="text-[1.05rem] text-[#111] leading-snug font-normal">Hangzhou Qiantang Bay Art Museum</h3>
+                        <p class="text-[1.05rem] text-[#888] leading-snug mt-0.5 font-normal">A gateway for imagination where nature and art converge</p>
+                    </div>
+                </div>
+                
+                <!-- Image 4 (Mid Right) -->
+                <div class="w-[50vw] md:w-[24vw] h-[280px] md:h-[420px] shrink-0">
+                    <img src="https://placehold.co/600x800/cbd5e1/475569" class="w-full h-full object-cover" alt="Landscape architecture">
+                </div>
+                
+                <!-- Image 5 (Far Right) -->
+                <div class="w-[30vw] md:w-[12vw] h-[220px] md:h-[360px] shrink-0 mt-[80px] md:mt-[200px]">
+                    <img src="https://placehold.co/400x800/e2e8f0/64748b" class="w-full h-full object-cover" alt="Building rendering">
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Disciplines Section -->
+        <section class="px-6 md:px-10 flex flex-col md:flex-row animate-fade-in-up delay-300 pb-32 max-w-[1600px] mx-auto">
+            <!-- Left Column: Label -->
+            <div class="w-full md:w-[25%] mb-12 md:mb-0">
+                <div class="text-[#888] text-[1.05rem] font-normal">
+                    Disciplines
                 </div>
             </div>
-
-            <!-- Right Column: Architecture Title -->
-            <div class="w-full md:w-3/4">
-                <h2 class="text-[3.5rem] md:text-[5.5rem] font-light text-black leading-none mb-10 md:mb-14 tracking-tight">
-                    Architecture
-                </h2>
-                <hr class="border-t border-gray-300 w-full">
+            
+            <!-- Right Column: Content List -->
+            <div class="w-full md:w-[75%]">
+                <div class="group cursor-pointer">
+                    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] text-[#111] font-light tracking-tight pb-5 md:pb-6 transition-transform duration-300 group-hover:translate-x-2">Architecture</h2>
+                    <div class="w-full h-[1px] bg-[#e5e5e5] mb-5 md:mb-6 group-hover:bg-[#111] transition-colors duration-300"></div>
+                </div>
+                <div class="group cursor-pointer">
+                    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] text-[#111] font-light tracking-tight pb-5 md:pb-6 transition-transform duration-300 group-hover:translate-x-2">Landscape Architecture</h2>
+                    <div class="w-full h-[1px] bg-[#e5e5e5] mb-5 md:mb-6 group-hover:bg-[#111] transition-colors duration-300"></div>
+                </div>
+                <div class="group cursor-pointer">
+                    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] text-[#111] font-light tracking-tight pb-5 md:pb-6 transition-transform duration-300 group-hover:translate-x-2">Interior Architecture</h2>
+                    <div class="w-full h-[1px] bg-[#e5e5e5] mb-5 md:mb-6 group-hover:bg-[#111] transition-colors duration-300"></div>
+                </div>
+                <div class="group cursor-pointer">
+                    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] text-[#111] font-light tracking-tight pb-5 md:pb-6 transition-transform duration-300 group-hover:translate-x-2">Product Design</h2>
+                    <div class="w-full h-[1px] bg-[#e5e5e5] mb-5 md:mb-6 group-hover:bg-[#111] transition-colors duration-300"></div>
+                </div>
             </div>
-
-        </div>
-    </section>
+        </section>
+    </main>
 
 </body>
 </html>
